@@ -1,0 +1,420 @@
+/* Remove default spacing from all elements */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page background color and font */
+body {
+  font-family: Arial, sans-serif;
+  background: #f0eeff;
+}
+
+
+/* ── NAVBAR ─────────────────────────────────────────── */
+
+/* The top bar that holds the shop name and cart button */
+.navbar {
+  background: #ffffff;
+  padding: 14px 24px;
+  display: flex;                  /* put children side by side */
+  justify-content: space-between; /* push title to left, button to right */
+  align-items: center;            /* vertically center both */
+  border-bottom: 1px solid #ddd;
+
+  /* Keep navbar visible when user scrolls down */
+  position: sticky;
+  top: 0;
+  z-index: 50; /* sit above normal content */
+}
+
+.navbar h1 {
+  font-size: 1.2rem;
+  color: #333;
+}
+
+/* The "Cart 🛒" button in the navbar */
+#cart-btn {
+  background: #6c5ce7;   /* purple */
+  color: #ffffff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 20px;   /* makes it pill-shaped */
+  cursor: pointer;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#cart-btn:hover {
+  background: #5a4bd1; /* slightly darker purple on hover */
+}
+
+/* The number badge inside the cart button */
+#cart-count {
+  background: #ffffff;
+  color: #6c5ce7;
+  border-radius: 50%;    /* makes it a circle */
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+
+/* ── PRODUCT SECTION ─────────────────────────────────── */
+
+.container {
+  padding: 24px;
+}
+
+#products h2 {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+/* Grid that auto-fills columns based on available space */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+#loading {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+
+/* ── PRODUCT CARD ────────────────────────────────────── */
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;       /* hides anything that goes outside the rounded corners */
+  display: flex;
+  flex-direction: column; /* stack children top to bottom */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: relative;     /* needed so the heart button can be positioned inside */
+  transition: transform 0.15s; /* smooth float effect on hover */
+}
+
+.card:hover {
+  transform: translateY(-4px); /* card floats up a little on hover */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.13);
+}
+
+/* The grey area that holds the product image */
+.card-img-wrap {
+  background: #f3f3f3;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  position: relative;
+}
+
+.card-img-wrap img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain; /* keeps image proportions, no stretching */
+}
+
+/* Heart icon in the top-right corner of each card */
+.heart-btn {
+  position: absolute; /* sits inside .card-img-wrap */
+  top: 10px;
+  right: 10px;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  font-size: 0.85rem;
+  color: #cccccc;
+}
+
+.heart-btn:hover,
+.heart-btn.liked {
+  color: #6c5ce7; /* turn purple when hovered or liked */
+}
+
+/* Yellow "Top item" badge in the top-left corner */
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #f9ca24;
+  color: #333;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+/* The white area below the image with name, desc, price */
+.card-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1; /* takes up remaining space so all cards are same height */
+}
+
+.card .name {
+  font-size: 0.88rem;
+  font-weight: bold;
+  color: #222;
+  line-height: 1.3;
+
+  /* Limit name to 2 lines then show "..." */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.card .desc {
+  font-size: 0.75rem;
+  color: #999;
+
+  /* Limit description to 2 lines */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* The purple pill that shows the price and acts as "Add to Cart" button */
+.price-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0eeff;
+  color: #6c5ce7;
+  border: 1.5px solid #d6cfff;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  align-self: flex-start; /* don't stretch to full width */
+  transition: background 0.2s;
+}
+
+.price-chip:hover {
+  background: #6c5ce7;
+  color: #ffffff;
+}
+
+
+/* ── DARK OVERLAY (behind the cart drawer) ───────────── */
+
+/* Hidden by default. Covers the whole screen with a dark transparent layer */
+#overlay {
+  display: none;
+  position: fixed; /* covers entire screen regardless of scroll */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 100;
+}
+
+/* When overlay has the "open" class, make it visible */
+#overlay.open {
+  display: block;
+}
+
+
+/* ── CART DRAWER ─────────────────────────────────────── */
+
+/* The sliding panel on the right side */
+#cart-drawer {
+  position: fixed;  /* always on screen, doesn't scroll with page */
+  top: 0;
+  right: -360px;    /* hidden off-screen to the right by default */
+  width: 340px;
+  height: 100%;
+  background: #ffffff;
+  z-index: 200;     /* sits above the overlay */
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+
+  /* Smooth slide animation */
+  transition: right 0.3s ease;
+}
+
+/* When drawer has the "open" class, slide it into view */
+#cart-drawer.open {
+  right: 0;
+}
+
+/* The top bar of the drawer with title and close button */
+.drawer-top {
+  padding: 16px 18px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-top h2 {
+  font-size: 1rem;
+  color: #333;
+}
+
+/* The ✕ close button */
+#close-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #888;
+}
+
+#close-btn:hover {
+  color: #333;
+}
+
+/* Scrollable list of cart items */
+#cart-items {
+  flex: 1;
+  overflow-y: auto; /* scroll if items overflow */
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#empty-msg {
+  color: #aaa;
+  font-size: 0.88rem;
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* ── CART ITEM ROW ───────────────────────────────────── */
+
+.cart-item {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-wrap: wrap; /* wraps on small screens */
+}
+
+/* Thumbnail image inside cart */
+.cart-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f5f5f5;
+  padding: 4px;
+  flex-shrink: 0; /* don't let image shrink */
+}
+
+/* Right side of cart item: name, controls, remove */
+.cart-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item-name {
+  font-size: 0.82rem;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.3;
+}
+
+/* Row that holds qty buttons and line total */
+.item-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The + and - buttons next to qty number */
+.qntbtn {
+  background: #f0eeff;
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #6c5ce7;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qntbtn:hover {
+  background: #6c5ce7;
+  color: #ffffff;
+}
+
+/* Price for this cart row (qty × price) */
+.line-total {
+  font-size: 0.82rem;
+  color: #6c5ce7;
+  font-weight: bold;
+}
+
+/* Red "Remove" link */
+.remove-btn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 0.75rem;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  align-self: flex-start;
+}
+
+.remove-btn:hover {
+  color: #c0392b;
+}
+
+
+/* ── CART TOTAL ──────────────────────────────────────── */
+
+.cart-total {
+  padding: 16px 18px;
+  border-top: 1px solid #eee;
+  font-weight: bold;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  color: #333;
+}
+
+.cart-total span {
+  color: #6c5ce7;
+}

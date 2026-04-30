@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mini Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- defer means: load the JS file early but only RUN it after the page HTML is ready -->
+  <!-- This makes sure openCart / closeCart are defined before any button is clicked -->
+  <script src="index.js" defer></script>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <div class="navbar">
+    <h1>Mini Shop</h1>
+    <!-- Cart button in navbar, shows count badge -->
+    <button id="cart-btn" onclick="openCart()">
+      🛒 Cart
+      <span id="cart-count">0</span>
+    </button>
+  </div>
+
+  <!-- MAIN CONTENT: product grid -->
+  <div class="container">
+    <div id="products">
+      <h2>Products</h2>
+      <p id="loading">Loading products...</p>
+      <div class="product-grid" id="product-grid"></div>
+    </div>
+  </div>
+
+  <!-- DARK BACKGROUND that appears behind the cart drawer -->
+  <!-- Clicking it closes the cart -->
+  <div id="overlay" onclick="closeCart()"></div>
+
+  <!-- CART DRAWER: slides in from the right when cart button is clicked -->
+  <div id="cart-drawer">
+    <div class="drawer-top">
+      <h2>Your Cart</h2>
+      <!-- X button to close the drawer -->
+      <button id="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cart-items">
+      <p id="empty-msg">No items in cart.</p>
+    </div>
+    <div class="cart-total">Total: $<span id="total">0.00</span></div>
+  </div>
+
+</body>
+</html>
